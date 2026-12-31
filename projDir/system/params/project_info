@@ -13,6 +13,8 @@ setenv project                    "eol-realtime"
 
 setenv DATA_HOST                  localhost
 
+setenv CART_GRID_START_HT 1.5
+
 # KFTG RADAR info - not used
 
 #setenv SITE_NAME                  "KFTG"
