@@ -15,38 +15,17 @@ set autologout=0
 
 umask 002
 setenv TAPE /dev/st0
-setenv PRINTER nwcolor
+setenv PRINTER Xerox-RSF
 
-# Set the build environment
+# Set the terminal environment
 
-setenv LANG C
+setenv LANG C.UTF-8
+setenv LC_ALL C.UTF-8
 
-# Note: options for HOST_OS environment variable are
-#  LINUX
-#  LINUX_64
-#  LINUX_64_32MODE
-#  DARWIN
-#  CYGWIN
-
-setenv HOST_OS LINUX_LROSE_WITH_JASPER
+# LROSE source and install dirs
 
 setenv LROSE_CORE_DIR $HOME/git/lrose-core
 setenv LROSE_INSTALL_DIR $HOME/lrose
-# --- OTHER BUILD SETTINGS
-
-setenv QTDIR /usr/lib/qt4
-
-setenv FC gfortran
-#setenv GCC_WARNINGS " -Wall -pedantic-errors "
-setenv GCC_WARNINGS " -Wall "
-
-# --- LD library path --
-
-setenv LD_LIBRARY_PATH $QTDIR/lib:/usr/local/lib:$LROSE_INSTALL_DIR/lib
-
-# --- NCAR GRAPHICS ---
-
-setenv NCARG_ROOT /usr/local/ncarg
 
 # --- JAVA ---
 
@@ -54,14 +33,13 @@ setenv JAVA_HOME /usr/java/latest
 setenv ANT_HOME /usr/local/ant
 setenv LROSE_JAR_DIR $LROSE_INSTALL_DIR/java/dist/lib
 
-# --- RUNTIME ---
+# --- PROJECT RUNTIME ---
 
 setenv PROJ_DIR $HOME/projDir
 setenv TITAN_HOME $PROJ_DIR
 
 setenv DATA_HOST localhost
 setenv DATA_DIR $PROJ_DIR/data
-
 setenv TMP_DIR $DATA_DIR/tmp
 
 setenv LOG_DIR $DATA_DIR/logs
@@ -78,24 +56,6 @@ setenv DS_PING_TIMEOUT_MSECS 20000
 
 setenv MDV_WRITE_FORMAT FORMAT_NCF
 setenv MDV_WRITE_USING_EXTENDED_PATHS TRUE
-# setenv MDV2NETCDF_WRITE_LATLON_ARRAYS FALSE
-
-# relampago server host               
-
-setenv RELAMP_SERVER_IPADDR 181.30.169.202
-
-setenv PROCMAP_HOST localhost
-
-# --- MPD ---
-setenv MPD_BASE_DIR $HOME/MPD/MPD_base
-setenv MPD_PROCESS_DIR $HOME/MPD/Processing
-setenv MPD_PROJ_DIR $MPD_BASE_DIR/projDir
-setenv MPD_DATA_DIR $MPD_PROJ_DIR/data
-setenv MPD_TMP_DIR $MPD_DATA_DIR/tmp
-setenv MPD_LOG_DIR $MPD_DATA_DIR/logs
-setenv MPD_DATA_DISTRIB_LOG_DIR $MPD_LOG_DIR/distrib
-setenv MPD_ERRORS_LOG_DIR $MPD_LOG_DIR/errors
-setenv MPD_RESTART_LOG_DIR $MPD_LOG_DIR/restart
 
 # --- project info --- 
 
@@ -105,18 +65,9 @@ endif
 
 # python
 
-#setenv PYTHONPATH ~/anaconda2/pkgs:$HOME/dial/Python/ptvv1_python/python:$HOME/dial/Python/NCAR-LidarProcessing/libraries
-
-setenv PYTHONPATH ~/anaconda3/pkgs
-
-
-# HSRL
-
-setenv HSRL_CONFIG ~/hsrl_config
-setenv GRIB_CACHE /scr/eldora1/HSRL_data/GFS_cache
+setenv PYTHONPATH ~/miniconda3/pkgs
 
 # --- Path ---
-
 # Assemble path to include all scripts directories
 # then install dir, then the rest
 
@@ -131,18 +82,12 @@ if ( -d $PROJ_DIR ) then
 endif
 
 set path = ($path $LROSE_INSTALL_DIR/bin)
-set path = ($path $PROJ_DIR/dial/Matlab)
-set path = ($path $HOME/cidd/bin)
 
-set path = ($path ~/bin $QTDIR/bin \
-#       ~/anaconda2/bin \
-        ~/anaconda3/bin \
+set path = ($path ~/bin \
+        ~/miniconda3/bin \
 	$JAVA_HOME/bin $ANT_HOME/bin \
-	$NCARG_ROOT/bin \
 	/usr/local/bin /usr/local/sbin /usr/bin/X11 \
-        /usr/sbin /usr/bin /sbin /bin /usr/X11R6/bin \
-	/opt/gfortran/irun/bin /opt/spol/bin /opt/local/lrose/bin \
-        /usr/sigmet/bin /usr/sigmet/bin/rda $QTDIR/bin )
+        /usr/sbin /usr/bin /sbin /bin /usr/X11R6/bin )
 
 # -- core files --
 # unlimit coredumpsize
@@ -152,8 +97,6 @@ set path = ($path ~/bin $QTDIR/bin \
 set savehist=0
 
 # --- Aliases ---
-
-#alias matlab /net/cds/local_lnx/bin/matlab
 
 if ($?prompt) then
 
@@ -203,20 +146,12 @@ if ($?prompt) then
   alias LS ls -aFRts 
 
   alias xx 'xrdb ~/.Xdefaults'
-  alias cvs 'cvs -d :pserver:${CVSUSER}@localhost:/cvs \!*'
-  alias cvsforward 'ssh -a -x -C -Y -R 2401:localhost:2401 -R 8888:localhost:8888'
-  alias cvsmms 'ssh -a -x -C -Y -R 2401:localhost:2401 titan@202.21.178.204'
-  alias cvsin 'ssh -a -x -C -L 2401:cvs:2401'
-  alias cvsout 'ssh -a -x -C -R 2401:cvs:2401'
-  
   alias gstat 'git status'
   alias gcom 'git commit -am \!*'
   alias gpush 'git push'
   alias gpull 'git pull'
   alias gdiff 'git diff '
   alias gdt 'git difftool -y -t tkdiff '
-
-  alias gate 'ssh -a -XY -C -L 2401:cvs.rap.ucar.edu:2401 -L 8888:svn.eol.ucar.edu:80 dixon@gate.ucar.edu'
 
   alias spol_fmq_tunnel 'ssh -p20022 -L 15443:localhost:5443 spol@spol.dyndns.org'
 
@@ -241,39 +176,11 @@ if ($?prompt) then
   alias pgen1_data 'cd /scr/pgen1'
   alias pgen2_data 'cd /scr/pgen2'
 
-  alias maps 'cd /scr/hail1/rsfdata/mapserv/maps'
-
-  alias relamp 'ssh -XY relamp@relampago'
-  alias ops1 'ssh -XY sci@ops1'
-  alias ops2 'ssh -XY sci@ops2'
-  alias ops3 'ssh -XY sci@ops3'
-
-  alias maui 'ssh -a -XY mdixon@maui.atmos.colostate.edu'
-
-
-#  alias spol 'ssh -p 20022 -a -C -XY spol@spol.dyndns.org'
-#  alias control1 'ssh -a -x -C -Y -R 2401:localhost:2401 control1'
-#  alias control2 'ssh -a -x -C -Y -R 2401:localhost:2401 control2'
-#  alias mgen1 'ssh -a -x -C -Y -R 2401:localhost:2401 mgen1'
-#  alias mgen2 'ssh -a -x -C -Y -R 2401:localhost:2401 mgen2'
-#  alias pgen1 'ssh -a -x -C -Y -R 2401:localhost:2401 pgen1'
-#  alias pgen2 'ssh -a -x -C -Y -R 2401:localhost:2401 pgen2'
-#  alias scratch1 'ssh -a -x -C -Y -R 2401:localhost:2401 scratch1'
-#  alias rvp8 'ssh -a -x -C -Y -R 2401:localhost:2401 operator@rvp8'
-
-# save to dvd
-
-  alias savedvd 'growisofs -Z /dev/dvd -r -J'
-  alias saveiso2dvd 'growisofs -dvd-compat -Z /dev/dvd='
-
 # rsync and netcat examples
 
   alias rsyncspol "rsync -av --rsh='ssh -p20022' dspol@spol.dyndns.org:/tmp"
-
   alias nc_send 'tar cf - . | pv | nc -l -l 5555 '
   alias nc_receive 'nc snow 5555 | pv | tar xf - '
-
-#    eval `dircolors ~/.dircolors`      # Set up color-ls variables.
 
   setprompt
 
